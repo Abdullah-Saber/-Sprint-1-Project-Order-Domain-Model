@@ -1,7 +1,7 @@
-public class Product{
+public class Product {
     private final String sku;
     private final String name;
-    private final long unit_price;
+    private final long unitPrice;
 
     public String getSku() {
         return sku;
@@ -11,13 +11,13 @@ public class Product{
         return name;
     }
 
-    public long getUnit_price() {
-        return unit_price;
+    public long getUnitPrice() {
+        return unitPrice;
     }
 
-    public Product(String sku, String name, long unit_price) {
-         if (unit_price <= 0) {
-            throw new IllegalArgumentException("Unit price must be positive. Received: " + unit_price);
+    public Product(String sku, String name, long unitPrice) {
+        if (unitPrice <= 0) {
+            throw new IllegalArgumentException("Unit price must be positive. Received: " + unitPrice);
         }
         if (sku == null || sku.isBlank()) {
             throw new IllegalArgumentException("SKU cannot be empty.");
@@ -27,7 +27,7 @@ public class Product{
         }
         this.sku = sku;
         this.name = name;
-        this.unit_price = unit_price;
+        this.unitPrice = unitPrice;
     }
-    
-}   
+
+}

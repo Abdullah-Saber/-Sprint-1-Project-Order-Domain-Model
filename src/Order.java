@@ -7,6 +7,7 @@ public class Order {
     private int lineCount = 0;
     private OrderStatus status = OrderStatus.NEW;
 
+
     public Order(String number, Customer customer) {
         if (number == null || number.isBlank()) {
             throw new IllegalArgumentException("order number must not be blank");

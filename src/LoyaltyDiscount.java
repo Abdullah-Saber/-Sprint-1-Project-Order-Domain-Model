@@ -1,4 +1,4 @@
-public class LoyaltyDiscount implements PricingPolicy {
+public class  LoyaltyDiscount implements PricingPolicy {
 
     private static final int DISCOUNT_PERCENTAGE = 10;
     private static final long MAX_DISCOUNT_PIASTRES = 10_000L;
