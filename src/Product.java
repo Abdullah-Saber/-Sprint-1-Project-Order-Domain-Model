@@ -1,4 +1,4 @@
-public class Products{
+public class Product{
     private final String sku;
     private final String name;
     private final long unit_price;
@@ -15,7 +15,7 @@ public class Products{
         return unit_price;
     }
 
-    public Products(String sku, String name, long unit_price) {
+    public Product(String sku, String name, long unit_price) {
          if (unit_price <= 0) {
             throw new IllegalArgumentException("Unit price must be positive. Received: " + unit_price);
         }
