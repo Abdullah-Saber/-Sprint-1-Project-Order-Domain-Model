@@ -1,4 +1,4 @@
-public class Product{
+public class Product {
     private final String sku;
     private final String name;
     private final long unit_price;
@@ -11,12 +11,12 @@ public class Product{
         return name;
     }
 
-    public long getUnit_price() {
+    public long getUnitPrice() {
         return unit_price;
     }
 
     public Product(String sku, String name, long unit_price) {
-         if (unit_price <= 0) {
+        if (unit_price <= 0) {
             throw new IllegalArgumentException("Unit price must be positive. Received: " + unit_price);
         }
         if (sku == null || sku.isBlank()) {
@@ -29,5 +29,5 @@ public class Product{
         this.name = name;
         this.unit_price = unit_price;
     }
-    
-}   
+
+}
