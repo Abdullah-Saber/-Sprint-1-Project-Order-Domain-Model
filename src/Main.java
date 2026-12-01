@@ -7,29 +7,31 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Product laptop = new Product("LAP-01", "Laptop Stand", 50_000L);
-        Customer basel = new Customer("Basel", "C-001", "01148711552", true);
+        Product laptop = new Product("LAP-01", "Laptop", 50_000L);
+        Customer basel = new Customer("C-001", "Basel", "01148711552", true);
 
         Order o1 = new Order("O-1001", basel);
-        o1.addLine(laptop, 3);
+        o1.addLine(laptop, 3); // 150_000
         o1.pay();
 
-        Product laptopStand = new Product("LAP-02", "Laptop Stand", 10_000L);
-        Customer aya = new Customer("Aya", "C-002", "01148715352", false);
-        Customer mohamed = new Customer("Mohamed", "C-003", "01148715352", false);
+        Product laptopStand = new Product("LAP-02", "Laptop Stand", 33_000L);
+        Customer aya = new Customer("C-002", "Aya", "01148715352", false);
+        Customer mohamed = new Customer("C-003", "Mohamed", "01148715352", false);
 
         Order o2 = new Order("O-1002", mohamed);
-        o2.addLine(laptopStand, 5);
+        o2.addLine(laptopStand, 5); // 165_000 (5 units -> BulkDiscount 5% = 8_250)
         o2.pay();
         o2.ship();
 
         Product mouse = new Product("MOU-01", "Wireless Mouse", 20_000L);
         Order o3 = new Order("O-1003", aya);
-        o3.addLine(mouse, 1);
+        o3.addLine(mouse, 4); // 80_000 (non-member -> LoyaltyDiscount = 0)
         o3.cancel();
 
+        Product monitor = new Product("MON-01", "Monitor", 77_500L);
         Order o4 = new Order("O-1004", mohamed);
-        o4.addLine(laptopStand, 2);
+        o4.addLine(laptop, 1);  // 50_000
+        o4.addLine(monitor, 2); // 155_000 -> total 205_000 (3 units -> BulkDiscount = 0)
         o4.pay();
 
         // _____________________________________________________________________
@@ -55,8 +57,7 @@ public class Main {
             long vat = checkout.vat(order);
             long total = checkout.total(order);
 
-            System.out.println(
-                    "Order Number: " + order.getNumber()
+            System.out.println("Order Number: " + order.getNumber()
                     + ", Status: " + order.getStatus()
                     + ", Customer: " + order.getCustomer().getName()
                     + ", Subtotal: " + formatAmount(subtotal)
