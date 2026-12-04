@@ -30,8 +30,9 @@ Object-oriented Java domain model for **Shahn Store** (Sprint 1 Project). All mo
 
 ## How to Compile and Run
 
-From the `shahn-store` directory containing all `.java` files:
+From the project root directory:
 
 ```bash
-javac *.java
-java Main
+javac -d out src/*.java
+java -cp out Main
+```

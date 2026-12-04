@@ -1,7 +1,4 @@
-/**
- * Represents a single line item in a Shahn Store order (BR-03).
- * Holds one valid product and a quantity between 1 and 10 (inclusive).
- */
+
 public class OrderLine {
 
     private final Product product;
@@ -19,7 +16,7 @@ public class OrderLine {
         this.quantity = quantity;
     }
 
-    public Product geTProduct() {
+    public Product getProduct() {
         return product;
     }
 

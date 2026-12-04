@@ -15,6 +15,10 @@ public class Product {
         return unitPrice;
     }
 
+    public Product(String sku, long unitPrice) {
+        this(sku, sku, unitPrice);
+    }
+
     public Product(String sku, String name, long unitPrice) {
         if (unitPrice <= 0) {
             throw new IllegalArgumentException("Unit price must be positive. Received: " + unitPrice);

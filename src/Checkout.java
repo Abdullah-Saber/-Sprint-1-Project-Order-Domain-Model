@@ -1,8 +1,4 @@
-/**
- * Computes the discount, VAT and final total for a Shahn Store order (BR-08).
- * The pricing policy is injected through the constructor, so checkout never
- * creates or inspects a concrete policy.
- */
+
 public class Checkout {
 
     private static final int VAT_PERCENTAGE = 14;
@@ -14,6 +10,10 @@ public class Checkout {
             throw new IllegalArgumentException("pricing policy must not be null");
         }
         this.policy = policy;
+    }
+
+    public PricingPolicy getPolicy() {
+        return policy;
     }
 
     public long discount(Order order) {
