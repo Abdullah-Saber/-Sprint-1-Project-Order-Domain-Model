@@ -19,7 +19,7 @@ public class OrderLine {
         this.quantity = quantity;
     }
 
-    public Product geTProduct() {
+    public Product getProduct() {
         return product;
     }
 
