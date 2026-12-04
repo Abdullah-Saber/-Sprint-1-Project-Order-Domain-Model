@@ -7,9 +7,9 @@ Object-oriented Java domain model for **Shahn Store** (Sprint 1 Project). All mo
 | Rule | Description | Enforcing Class | Enforcing Method(s) |
 | :--- | :--- | :--- | :--- |
 | **BR-01** | Product has a non-blank SKU, a name, and a unit price above `0` piastres; immutable after creation. | `Product` | `Product(String sku, String name, long unitPrice)` (constructor) |
-| **BR-02** | Customer has an ID, a name, a valid 11-digit phone number starting with `010`, `011`, `012`, or `015`, and a loyalty flag. | `Customer` | `Customer(String id, String name, String phone, boolean loyalty)` (constructor) |
+| **BR-02** | Customer has an ID, a name, a valid 11-digit phone number starting with `010`, `011`, `012`, or `015`, and a loyalty flag. | `Customer` | `Customer(String id, String name, String phoneNumber, boolean loyaltyMember)` (constructor) |
 | **BR-03** | Order line holds one product and a quantity from `1` to `10`; line total equals `unitPrice * quantity`. | `OrderLine` | `OrderLine(Product product, int quantity)` (constructor) and `lineTotal()` |
-| **BR-04** | Order has an order number, one customer, at most `5` lines, starts in `NEW` status, and calculates subtotal as the sum of line totals. | `Order` | `Order(String orderNumber, Customer customer)`, `addLine(Product p, int quantity)`, and `subtotal()` |
+| **BR-04** | Order has an order number, one customer, at most `5` lines, starts in `NEW` status, and calculates subtotal as the sum of line totals. | `Order` | `Order(String number, Customer customer)`, `addLine(Product p, int quantity)`, and `subtotal()` |
 | **BR-05** | Lines can be added only while `NEW`; status transitions strictly `NEW -> PAID -> SHIPPED`; cancellation is allowed only from `NEW` or `PAID`. | `Order` | `addLine(Product p, int quantity)`, `pay()`, `ship()`, and `cancel()` |
 | **BR-06** | Loyalty discount applies `10%` of the subtotal for loyalty members, capped at `10_000` piastres (`EGP 100.00`), and `0` for non-members. | `LoyaltyDiscount` | `discountFor(Order order)` |
 | **BR-07** | Bulk discount applies `5%` of the subtotal when total units across the order are `5` or more, and `0` otherwise. | `BulkDiscount` | `discountFor(Order order)` |

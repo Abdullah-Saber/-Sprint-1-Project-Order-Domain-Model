@@ -3,22 +3,6 @@ public class Product {
     private final String name;
     private final long unitPrice;
 
-    public String getSku() {
-        return sku;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public long getUnitPrice() {
-        return unitPrice;
-    }
-
-    public Product(String sku, long unitPrice) {
-        this(sku, sku, unitPrice);
-    }
-
     public Product(String sku, String name, long unitPrice) {
         if (unitPrice <= 0) {
             throw new IllegalArgumentException("Unit price must be positive. Received: " + unitPrice);
@@ -33,8 +17,20 @@ public class Product {
         this.name = name;
         this.unitPrice = unitPrice;
     }
+
     public Product(String sku, String name) {
-    this(sku, name, 100);
+        this(sku, name, 100L);
     }
 
+    public String getSku() {
+        return sku;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public long getUnitPrice() {
+        return unitPrice;
+    }
 }
