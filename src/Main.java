@@ -1,90 +1,85 @@
 public class Main {
 
-    private static String formatAmount(long amountInPiasters) {
-        long pounds = amountInPiasters / 100;
-        long piasters = amountInPiasters % 100;
-        return String.format("%d.%02d", pounds, piasters);
+    private static String egp(long piastres) {
+        return String.format("EGP %d.%02d", piastres / 100, piastres % 100);
     }
 
     public static void main(String[] args) {
-        Product laptop = new Product("LAP-01", "Laptop", 50_000L);
-        Customer basel = new Customer("C-001", "Basel", "01148711552", true);
+        Product earbuds = new Product("EAR-BT", "Bluetooth Earbuds", 120_000L);
+        Product cable = new Product("CBL-1M", "USB-C Cable", 15_000L);
+        Product charger = new Product("CHG-20W", "USB-C Charger", 45_000L);
+        Product powerBank = new Product("PWR-10K", "Power Bank", 80_000L);
 
-        Order o1 = new Order("O-1001", basel);
-        o1.addLine(laptop, 3); // 150_000
+        Customer aya = new Customer("C-101", "Aya", "01012345678", true);
+        Customer omar = new Customer("C-102", "Omar", "01198765432", false);
+
+        Order o1 = new Order("O-1001", aya);
+        o1.addLine(earbuds, 1);
+        o1.addLine(cable, 2);
         o1.pay();
 
-        Product laptopStand = new Product("LAP-02", "Laptop Stand", 33_000L);
-        Customer aya = new Customer("C-002", "Aya", "01148715352", false);
-        Customer mohamed = new Customer("C-003", "Mohamed", "01148715352", false);
-
-        Order o2 = new Order("O-1002", mohamed);
-        o2.addLine(laptopStand, 5); // 165_000 (5 units -> BulkDiscount 5% = 8_250)
+        Order o2 = new Order("O-1002", omar);
+        o2.addLine(charger, 3);
+        o2.addLine(cable, 2);
         o2.pay();
         o2.ship();
 
-        Product mouse = new Product("MOU-01", "Wireless Mouse", 20_000L);
-        Order o3 = new Order("O-1003", aya);
-        o3.addLine(mouse, 4); // 80_000 (non-member -> LoyaltyDiscount = 0)
+        Order o3 = new Order("O-1003", omar);
+        o3.addLine(powerBank, 1);
         o3.cancel();
 
-        Product monitor = new Product("MON-01", "Monitor", 77_500L);
-        Order o4 = new Order("O-1004", mohamed);
-        o4.addLine(laptop, 1);  // 50_000
-        o4.addLine(monitor, 2); // 155_000 -> total 205_000 (3 units -> BulkDiscount = 0)
+        Order o4 = new Order("O-1004", aya);
+        o4.addLine(powerBank, 2);
+        o4.addLine(charger, 1);
         o4.pay();
 
-        // _____________________________________________________________________
         Order[] orders = { o1, o2, o3, o4 };
-        PricingPolicy[] policies = {
-                new LoyaltyDiscount(),
-                new BulkDiscount(),
-                new LoyaltyDiscount(),
-                new BulkDiscount()
+        Checkout[] checkouts = {
+                new Checkout(new LoyaltyDiscount()),
+                new Checkout(new BulkDiscount()),
+                new Checkout(new LoyaltyDiscount()),
+                new Checkout(new BulkDiscount())
         };
 
-        int completedCount = 0;
+        int paidOrShippedCount = 0;
         int cancelledCount = 0;
         long totalRevenue = 0L;
-        long totalDiscount = 0L;
+        long totalDiscounts = 0L;
 
         for (int i = 0; i < orders.length; i++) {
             Order order = orders[i];
-            Checkout checkout = new Checkout(policies[i]);
+            Checkout checkout = checkouts[i];
 
             long subtotal = order.subtotal();
             long discount = checkout.discount(order);
             long vat = checkout.vat(order);
             long total = checkout.total(order);
+            String policyName = checkout.getPolicy().getClass().getSimpleName();
 
-            System.out.println("Order Number: " + order.getNumber()
-                    + ", Status: " + order.getStatus()
-                    + ", Customer: " + order.getCustomer().getName()
-                    + ", Subtotal: " + formatAmount(subtotal)
-                    + ", Discount: " + formatAmount(discount)
-                    + ", VAT: " + formatAmount(vat)
-                    + ", Total: " + formatAmount(total));
+            System.out.println(order.getNumber()
+                    + " | " + order.getStatus()
+                    + " | " + policyName
+                    + " | subtotal " + egp(subtotal)
+                    + " | discount " + egp(discount)
+                    + " | VAT " + egp(vat)
+                    + " | total " + egp(total));
 
-            if (order.getStatus() == OrderStatus.CANCELLED) {
-                cancelledCount++;
-            } else {
-                completedCount++;
+            if (order.getStatus() == OrderStatus.PAID || order.getStatus() == OrderStatus.SHIPPED) {
+                paidOrShippedCount++;
                 totalRevenue += total;
-                totalDiscount += discount;
+                totalDiscounts += discount;
+            } else if (order.getStatus() == OrderStatus.CANCELLED) {
+                cancelledCount++;
             }
         }
 
-        // _____________________________________________________________________
-        System.out.println("\n--- Summary ---");
-        System.out.println("Paid/Shipped Orders: " + completedCount);
-        System.out.println("Cancelled Orders: " + cancelledCount);
-        System.out.println("Total Revenue: EGP " + formatAmount(totalRevenue));
-        System.out.println("Total Discounts: EGP " + formatAmount(totalDiscount));
+        System.out.println("Paid or shipped: " + paidOrShippedCount
+                + " | Cancelled: " + cancelledCount
+                + " | Revenue: " + egp(totalRevenue)
+                + " | Discounts: " + egp(totalDiscounts));
 
-        // _____________________________________________________________________
-        System.out.println("\n--- Rule Violations ---");
         try {
-            o1.addLine(laptop, 1);
+            o1.addLine(cable, 1);
         } catch (IllegalStateException e) {
             System.out.println("Rejected: " + e.getMessage());
         }
@@ -96,8 +91,8 @@ public class Main {
         }
 
         try {
-            Order oTest = new Order("O-9999", aya);
-            oTest.addLine(laptop, 12);
+            Order o5 = new Order("O-1005", aya);
+            o5.addLine(cable, 12);
         } catch (IllegalArgumentException e) {
             System.out.println("Rejected: " + e.getMessage());
         }

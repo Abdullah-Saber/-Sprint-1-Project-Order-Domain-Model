@@ -16,6 +16,10 @@ public class Checkout {
         this.policy = policy;
     }
 
+    public PricingPolicy getPolicy() {
+        return policy;
+    }
+
     public long discount(Order order) {
         requireOrder(order);
         return policy.discountFor(order);
