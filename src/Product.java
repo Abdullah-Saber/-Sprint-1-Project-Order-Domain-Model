@@ -29,8 +29,9 @@ public class Product {
         this.name = name;
         this.unitPrice = unitPrice;
     }
-    public Product(String sku, String name) {
-    this(sku, name, 100);
+
+    public Product(String sku, long unitPrice) {
+        this(sku, sku, unitPrice);
     }
 
 }
